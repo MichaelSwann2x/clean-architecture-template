@@ -1,0 +1,108 @@
+@host = http://localhost:5080
+@token = paste-user-token-here
+@adminToken = paste-admin-token-here
+
+### Register a user
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "jane@example.com",
+  "password": "Password1",
+  "displayName": "Jane Doe"
+}
+
+### Login
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "jane@example.com",
+  "password": "Password1"
+}
+
+### Current user
+GET {{host}}/api/auth/me
+Authorization: Bearer {{token}}
+
+### Create a list
+POST {{host}}/api/todolists
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Work"
+}
+
+### List todo lists
+GET {{host}}/api/todolists
+Authorization: Bearer {{token}}
+
+### Get a list with items
+GET {{host}}/api/todolists/1
+Authorization: Bearer {{token}}
+
+### Add an item
+POST {{host}}/api/todolists/1/items
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Write report",
+  "notes": "Draft first",
+  "priority": "High",
+  "dueDate": "2026-06-01T00:00:00Z"
+}
+
+### Update an item
+PUT {{host}}/api/todoitems/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Write final report",
+  "notes": null,
+  "priority": "Medium",
+  "dueDate": null
+}
+
+### Complete an item
+POST {{host}}/api/todoitems/1/complete
+Authorization: Bearer {{token}}
+
+### Delete an item
+DELETE {{host}}/api/todoitems/1
+Authorization: Bearer {{token}}
+
+### Rename a list
+PUT {{host}}/api/todolists/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Work v2"
+}
+
+### Delete a list
+DELETE {{host}}/api/todolists/1
+Authorization: Bearer {{token}}
+
+### Admin stats
+GET {{host}}/api/admin/stats
+Authorization: Bearer {{adminToken}}
+
+### Admin users
+GET {{host}}/api/admin/users?page=1&pageSize=20
+Authorization: Bearer {{adminToken}}
+
+### Assign roles
+PUT {{host}}/api/admin/users/REPLACE-WITH-USER-ID/roles
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "roles": ["Administrator", "User"]
+}
+
+### Health
+GET {{host}}/health/live

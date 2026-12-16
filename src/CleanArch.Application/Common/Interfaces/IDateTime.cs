@@ -1,0 +1,6 @@
+namespace CleanArch.Application.Common.Interfaces;
+
+public interface IDateTime
+{
+    DateTime UtcNow { get; }
+}
